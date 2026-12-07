@@ -5,24 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b18">
-<title>Alight Motion Premium Studio V2</title>
+<title>Alight Motion Premium Studio V3</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:radial-gradient(circle at top,#25205a,#080b18 55%);color:white;font-family:Arial,sans-serif;min-height:100vh}
-.container{max-width:850px;margin:auto}
-header{display:flex;align-items:center;gap:12px;margin:12px 0 25px}
-.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#a855f7,#22d3ee);display:grid;place-items:center;font-weight:bold;font-size:20px}
+body{margin:0;padding:15px;background:radial-gradient(circle at top,#29205c,#080b18 60%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+.container{max-width:900px;margin:auto}
+header{display:flex;align-items:center;gap:12px;margin:15px 0 25px}
+.logo{width:49px;height:49px;border-radius:15px;background:linear-gradient(135deg,#a855f7,#22d3ee);display:grid;place-items:center;font-weight:bold;font-size:20px}
 header h2{font-size:17px;margin:0}
 header small{color:#9ba8c7}
-.hero,.card{background:#11172bee;border:1px solid #293454;border-radius:22px;padding:23px;margin-bottom:16px}
-.hero{background:linear-gradient(120deg,#252052,#103247)}
+.hero,.card{background:#11172bee;border:1px solid #293454;border-radius:21px;padding:22px;margin-bottom:16px}
+.hero{background:linear-gradient(120deg,#282052,#103247)}
 .hero small{color:#9eeafa;letter-spacing:2px;font-weight:bold}
-.hero h1{font-size:36px;margin:12px 0}
+.hero h1{font-size:34px;margin:12px 0}
 .hero span{color:#67e8f9}
 p{color:#aab6d3;line-height:1.6}
-input{width:100%;padding:14px;margin:7px 0 13px;border-radius:12px;border:1px solid #344365;background:#080f20;color:white;font-size:15px;outline:none}
+label{display:block;font-size:13px;color:#d5def7;margin-top:12px}
+input{width:100%;padding:14px;margin:7px 0 12px;border-radius:12px;border:1px solid #344365;background:#080f20;color:white;font-size:15px;outline:none}
 input:focus{border-color:#a78bfa}
-label{font-size:13px;color:#d5def7}
 button{width:100%;padding:14px;border:0;border-radius:12px;margin:6px 0;background:linear-gradient(100deg,#b99cff,#68e5f5);font-weight:bold;font-size:14px;cursor:pointer;color:#080b18}
 .secondary{background:#202b49;color:white;border:1px solid #344365}
 .ghost{background:transparent;color:#c4d2f2;border:1px solid #344365}
@@ -32,10 +32,13 @@ button{width:100%;padding:14px;border:0;border-radius:12px;margin:6px 0;backgrou
 .feature{padding:13px 0;border-bottom:1px solid #293454;color:#dce6ff}
 .feature:last-child{border:0}
 .feature small{display:block;color:#9ba8c7;margin-top:5px}
-.hidden{display:none!important}
 .status{padding:15px;background:#0b1224;border:1px solid #293454;border-radius:14px;margin:12px 0}
+.status p{margin-bottom:0}
+.adminTitle{color:#d8b4fe}
+.memberTitle{color:#67e8f9}
+.hidden{display:none!important}
 footer{text-align:center;color:#7885a6;font-size:11px;margin:25px 0}
-@media(max-width:500px){body{padding:12px}.hero h1{font-size:29px}.card,.hero{padding:18px}.row{gap:5px}}
+@media(max-width:500px){body{padding:12px}.hero h1{font-size:28px}.card,.hero{padding:18px}.row{gap:5px}}
 </style>
 </head>
 <body>
@@ -45,16 +48,17 @@ footer{text-align:center;color:#7885a6;font-size:11px;margin:25px 0}
  <div class="logo">AM</div>
  <div>
   <h2>ALIGHT MOTION STUDIO</h2>
-  <small>Premium Member Portal</small>
+  <small>Premium Member Portal V3</small>
  </div>
 </header>
 
 <section class="hero">
  <small>CREATE • EDIT • INSPIRE</small>
  <h1>Welcome to <span>Premium Studio.</span></h1>
- <p>Portal akun kreator dengan verifikasi email, dashboard, dan akses template.</p>
+ <p>Portal kreator dengan akun member, verifikasi email, dan dashboard admin.</p>
 </section>
 
+<!-- LOGIN DAN DAFTAR -->
 <section class="card" id="authArea">
  <h2 id="formTitle">Masuk ke akun</h2>
  <p>Gunakan email dan password kamu.</p>
@@ -66,15 +70,14 @@ footer{text-align:center;color:#7885a6;font-size:11px;margin:25px 0}
  <input id="password" type="password" placeholder="Minimal 6 karakter">
 
  <button id="mainBtn">MASUK</button>
-
  <div class="row">
   <button class="secondary" id="switchBtn">BUAT AKUN</button>
   <button class="ghost" id="resetBtn">LUPA PASSWORD</button>
  </div>
-
  <div class="notice" id="message">Silakan masuk atau buat akun baru.</div>
 </section>
 
+<!-- VERIFIKASI -->
 <section class="card hidden" id="verifyArea">
  <h2>📩 Verifikasi Email</h2>
  <p>Buka email kamu, klik tautan verifikasi, lalu kembali ke halaman ini.</p>
@@ -84,13 +87,51 @@ footer{text-align:center;color:#7885a6;font-size:11px;margin:25px 0}
  <button class="ghost" id="verifyLogout">KELUAR</button>
 </section>
 
+<!-- DASHBOARD ADMIN -->
+<section class="card hidden" id="adminPanel">
+ <h2 class="adminTitle">👑 ADMIN CONTROL PANEL</h2>
+ <p>Selamat datang, Deva Indra!</p>
+
+ <div class="status">
+  <b>🟢 ADMIN UTAMA</b>
+  <p>devaindraa29@gmail.com</p>
+ </div>
+
+ <h3>📊 Manajemen Studio</h3>
+
+ <div class="feature">
+  👥 Manajemen pengguna
+  <small>Panel khusus admin. Pengelolaan akun membutuhkan backend yang aman.</small>
+ </div>
+
+ <div class="feature">
+  🎬 Manajemen template
+  <small>Kelola tautan template studio di bawah ini.</small>
+ </div>
+
+ <label>Tautan template studio</label>
+ <input id="adminTemplate" type="url" placeholder="https://...">
+
+ <div class="row">
+  <button id="saveAdminTemplate">SIMPAN TEMPLATE</button>
+  <button class="secondary" id="copyAdminTemplate">SALIN LINK</button>
+ </div>
+
+ <div class="notice" id="adminMessage">
+  Kamu masuk menggunakan akun admin yang ditentukan.
+ </div>
+
+ <button class="ghost" id="adminLogout">KELUAR ADMIN</button>
+</section>
+
+<!-- DASHBOARD MEMBER -->
 <section class="card hidden" id="dashboard">
- <h2>✨ Dashboard Kreator</h2>
+ <h2 class="memberTitle">✨ MEMBER DASHBOARD</h2>
  <p id="welcome"></p>
 
  <div class="status">
   🟢 <b>Email terverifikasi</b>
-  <p>Akun berhasil melewati verifikasi.</p>
+  <p>Akun berhasil melewati verifikasi email.</p>
  </div>
 
  <div class="status">
@@ -108,7 +149,7 @@ footer{text-align:center;color:#7885a6;font-size:11px;margin:25px 0}
  </div>
 
  <div class="notice">
-  Status keanggotaan di portal ini bukan bukti langganan Premium Alight Motion. Aktivasi hanya dapat dikonfirmasi melalui sistem resmi.
+  Status keanggotaan bukan bukti langganan Premium Alight Motion. Aktivasi hanya dapat dikonfirmasi melalui sistem resmi.
  </div>
 
  <button class="ghost" id="logoutBtn">KELUAR AKUN</button>
@@ -116,13 +157,13 @@ footer{text-align:center;color:#7885a6;font-size:11px;margin:25px 0}
 
 <section class="card">
  <h3>🚀 Fitur Studio</h3>
- <div class="feature">✉️ Verifikasi email<small>Konfirmasi alamat email sebelum masuk dashboard.</small></div>
+ <div class="feature">✉️ Verifikasi email<small>Konfirmasi email sebelum masuk dashboard.</small></div>
  <div class="feature">🔐 Keamanan akun<small>Login dan pemulihan password.</small></div>
  <div class="feature">🎬 Template kreator<small>Simpan tautan template pilihan.</small></div>
  <div class="feature">📱 Mobile friendly<small>Nyaman digunakan di Android.</small></div>
 </section>
 
-<footer>ALIGHT MOTION STUDIO • COMMUNITY PORTAL</footer>
+<footer>ALIGHT MOTION STUDIO • V3 COMMUNITY PORTAL</footer>
 </div>
 
 <script type="module">
@@ -133,6 +174,7 @@ import {
  sendPasswordResetEmail,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
+/* FIREBASE CONFIG */
 const firebaseConfig={
  apiKey:"GANTI_DENGAN_API_KEY_FIREBASE_KAMU",
  authDomain:"alight-motion-studio.firebaseapp.com",
@@ -142,17 +184,25 @@ const firebaseConfig={
  appId:"1:592839238721:web:9cb1bdf049710a84a5d2c0"
 };
 
+/* ADMIN EMAIL */
+const ADMIN_EMAIL="devaindraa29@gmail.com";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const $=id=>document.getElementById(id);
+
 let registerMode=false;
 
 function show(id){
- ["authArea","verifyArea","dashboard"].forEach(x=>
-  $(x).classList.toggle("hidden",x!==id)
- );
+ ["authArea","verifyArea","dashboard","adminPanel"].forEach(x=>{
+  $(x).classList.toggle("hidden",x!==id);
+ });
 }
-function message(t){$("message").textContent=t}
+
+function message(t){
+ $("message").textContent=t;
+}
+
 function errorText(e){
  const errors={
  "auth/invalid-email":"Format email tidak valid.",
@@ -162,11 +212,31 @@ function errorText(e){
  "auth/email-already-in-use":"Email sudah terdaftar.",
  "auth/weak-password":"Password minimal 6 karakter.",
  "auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi nanti.",
- "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"API key Firebase tidak valid. Periksa konfigurasi Firebase."
+ "auth/operation-not-allowed":"Metode Email/Password belum aktif di Firebase.",
+ "auth/configuration-not-found":"Konfigurasi Firebase Authentication belum lengkap.",
+ "auth/api-key-not-valid.-please-pass-a-valid-api-key.":"API key Firebase tidak valid."
  };
- return errors[e.code]||e.message;
+ return errors[e.code]||e.message||"Terjadi kesalahan.";
 }
 
+/* PILIH DASHBOARD BERDASARKAN EMAIL */
+function openDashboard(user){
+ if(!user || !user.emailVerified){
+  show("verifyArea");
+  return;
+ }
+
+ if(user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+  $("adminTemplate").value=localStorage.getItem("am_admin_template")||"";
+  show("adminPanel");
+ }else{
+  $("welcome").textContent="Login sebagai "+user.email;
+  $("templateUrl").value=localStorage.getItem("am_template_link")||"";
+  show("dashboard");
+ }
+}
+
+/* MODE DAFTAR / LOGIN */
 $("switchBtn").onclick=()=>{
  registerMode=!registerMode;
  $("formTitle").textContent=registerMode?"Buat akun baru":"Masuk ke akun";
@@ -175,81 +245,86 @@ $("switchBtn").onclick=()=>{
  message("Silakan isi email dan password.");
 };
 
+/* LOGIN DAN PENDAFTARAN */
 $("mainBtn").onclick=async()=>{
  const email=$("email").value.trim();
  const password=$("password").value;
+
  if(!email||!password)return message("Isi email dan password dahulu.");
 
  $("mainBtn").disabled=true;
+
  try{
   if(registerMode){
-   const user=await createUserWithEmailAndPassword(auth,email,password);
-   await sendEmailVerification(user.user);
+   const result=await createUserWithEmailAndPassword(auth,email,password);
+   await sendEmailVerification(result.user);
    $("verifyMessage").textContent="Email verifikasi dikirim ke "+email+". Periksa inbox atau spam.";
    show("verifyArea");
   }else{
-   const user=await signInWithEmailAndPassword(auth,email,password);
-   await user.user.reload();
-   if(user.user.emailVerified){
-    show("dashboard");
-    $("welcome").textContent="Login sebagai "+email;
-   }else{
-    $("verifyMessage").textContent="Email belum terverifikasi. Silakan cek email kamu.";
-    show("verifyArea");
-   }
+   const result=await signInWithEmailAndPassword(auth,email,password);
+   await result.user.reload();
+   openDashboard(result.user);
   }
- }catch(e){message(errorText(e))}
- finally{$("mainBtn").disabled=false}
+ }catch(e){
+  message(errorText(e));
+ }finally{
+  $("mainBtn").disabled=false;
+ }
 };
 
+/* LUPA PASSWORD */
 $("resetBtn").onclick=async()=>{
  const email=$("email").value.trim();
  if(!email)return message("Masukkan email terlebih dahulu.");
+
  try{
   await sendPasswordResetEmail(auth,email);
-  message("Tautan reset password telah dikirim ke email.");
- }catch(e){message(errorText(e))}
+  message("Tautan reset password sudah dikirim ke email.");
+ }catch(e){
+  message(errorText(e));
+ }
 };
 
+/* CEK VERIFIKASI */
 $("checkBtn").onclick=async()=>{
  try{
   if(!auth.currentUser)return show("authArea");
   await auth.currentUser.reload();
-  if(auth.currentUser.emailVerified){
-   show("dashboard");
-   $("welcome").textContent="Login sebagai "+auth.currentUser.email;
-  }else{
-   $("verifyMessage").textContent="Belum terverifikasi. Klik tautan di email dahulu.";
+  openDashboard(auth.currentUser);
+
+  if(!auth.currentUser.emailVerified){
+   $("verifyMessage").textContent="Email belum terverifikasi. Klik tautan di email dahulu.";
   }
- }catch(e){$("verifyMessage").textContent=errorText(e)}
+ }catch(e){
+  $("verifyMessage").textContent=errorText(e);
+ }
 };
 
+/* KIRIM ULANG VERIFIKASI */
 $("resendBtn").onclick=async()=>{
  try{
   if(auth.currentUser)await sendEmailVerification(auth.currentUser);
   $("verifyMessage").textContent="Email verifikasi dikirim ulang.";
- }catch(e){$("verifyMessage").textContent=errorText(e)}
+ }catch(e){
+  $("verifyMessage").textContent=errorText(e);
+ }
 };
 
-async function logout(){
- await signOut(auth);
- show("authArea");
- message("Kamu sudah keluar.");
-}
-$("logoutBtn").onclick=logout;
-$("verifyLogout").onclick=logout;
-
+/* SIMPAN TEMPLATE MEMBER */
 $("saveLinkBtn").onclick=()=>{
  const value=$("templateUrl").value.trim();
  if(value&&!/^https?:\/\//i.test(value))
   return alert("Tautan harus diawali http:// atau https://");
+
  localStorage.setItem("am_template_link",value);
  alert("Tautan tersimpan di perangkat ini.");
 };
 
+/* SALIN TEMPLATE MEMBER */
 $("copyLinkBtn").onclick=async()=>{
  const value=$("templateUrl").value.trim()||localStorage.getItem("am_template_link")||"";
  if(!value)return alert("Masukkan tautan dahulu.");
+
  try{
   await navigator.clipboard.writeText(value);
   alert("Tautan berhasil disalin.");
@@ -258,20 +333,54 @@ $("copyLinkBtn").onclick=async()=>{
  }
 };
 
-$("templateUrl").value=localStorage.getItem("am_template_link")||"";
+/* SIMPAN TEMPLATE ADMIN */
+$("saveAdminTemplate").onclick=()=>{
+ const value=$("adminTemplate").value.trim();
 
+ if(value&&!/^https?:\/\//i.test(value))
+  return alert("Tautan harus diawali http:// atau https://");
+
+ localStorage.setItem("am_admin_template",value);
+ $("adminMessage").textContent="Template tersimpan di perangkat ini.";
+};
+
+/* SALIN TEMPLATE ADMIN */
+$("copyAdminTemplate").onclick=async()=>{
+ const value=$("adminTemplate").value.trim()||localStorage.getItem("am_admin_template")||"";
+ if(!value)return alert("Belum ada template.");
+
+ try{
+  await navigator.clipboard.writeText(value);
+  alert("Tautan berhasil disalin.");
+ }catch{
+  alert("Salin tautan secara manual.");
+ }
+};
+
+/* LOGOUT */
+async function logout(){
+ await signOut(auth);
+ show("authArea");
+ message("Kamu sudah keluar.");
+}
+
+$("logoutBtn").onclick=logout;
+$("verifyLogout").onclick=logout;
+$("adminLogout").onclick=logout;
+
+/* CEK STATUS LOGIN */
 onAuthStateChanged(auth,async user=>{
- if(!user){show("authArea");return}
+ if(!user){
+  show("authArea");
+  return;
+ }
+
  try{
   await user.reload();
-  if(user.emailVerified){
-   show("dashboard");
-   $("welcome").textContent="Login sebagai "+user.email;
-  }else{
-   show("verifyArea");
-   $("verifyMessage").textContent="Akun "+user.email+" belum terverifikasi.";
-  }
- }catch(e){show("authArea")}
+  openDashboard(user);
+ }catch(e){
+  show("authArea");
+ }
 });
 </script>
 </body>
