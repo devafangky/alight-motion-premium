@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alight Motion Premium Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070c09;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+.app{
+ max-width:440px;margin:25px auto;
+ padding:24px;background:#111a14;
+ border:1px solid #42f56c;border-radius:22px;
+ box-shadow:0 0 25px #35ff6530;
+}
+.logo{text-align:center;color:#55ff78;font-size:25px;font-weight:bold}
+.sub{text-align:center;color:#aaa;font-size:12px}
+h3{color:#62ff80}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid #36533d;border-radius:10px;
+ background:#08110b;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:14px;margin:7px 0;
+ border:0;border-radius:10px;
+ background:#4cf273;color:#071009;
+ font-weight:bold;font-size:14px;
+}
+.secondary{background:#263c2c;color:white}
+.hidden{display:none}
+.status{text-align:center;color:#65ff83}
+.note{font-size:12px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="logo">ALIGHT MOTION</div>
+<p class="sub">PREMIUM STUDIO • MEMBERSHIP 1 YEAR</p>
+
+<div id="auth">
+<h3>Daftar / Login</h3>
+<input id="email" type="email"
+placeholder="Masukkan email"
+value="devaindraa29@gmail.com">
+<input id="password" type="password"
+placeholder="Password minimal 6 karakter">
+
+<button onclick="register()">DAFTAR & VERIFIKASI EMAIL</button>
+<button class="secondary" onclick="login()">LOGIN</button>
+<button class="secondary" onclick="resend()">KIRIM ULANG EMAIL</button>
+<button class="secondary" onclick="resetPass()">LUPA PASSWORD</button>
+<p id="message" class="note"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<h3 class="status">✓ EMAIL TERVERIFIKASI</h3>
+<p id="userEmail" class="note"></p>
+<h3>Premium Membership</h3>
+<p>Durasi: 1 Tahun</p>
+<p id="membership" class="status">
+Status: Menunggu aktivasi resmi
+</p>
+<h3>Template Editor</h3>
+<input id="template"
+placeholder="Masukkan link template resmi">
+<button onclick="copyLink()">SALIN LINK TEMPLATE</button>
+<button class="secondary" onclick="logout()">KELUAR</button>
+</div>
+
+<p class="note">Alight Motion Premium Studio</p>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,sendEmailVerification,
+ signOut,onAuthStateChanged,sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+// MASUKKAN CONFIG FIREBASE KAMU
+const firebaseConfig={
+ apiKey:"ISI_API_KEY",
+ authDomain:"ISI_PROJECT.firebaseapp.com",
+ projectId:"ISI_PROJECT",
+ storageBucket:"ISI_PROJECT.firebasestorage.app",
+ messagingSenderId:"ISI_SENDER_ID",
+ appId:"ISI_APP_ID"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const $=id=>document.getElementById(id);
+const msg=t=>$("message").textContent=t;
+
+window.register=async()=>{
+ try{
+ const c=await createUserWithEmailAndPassword(
+ auth,$("email").value,$("password").value
+ );
+ await sendEmailVerification(c.user);
+ msg("Email verifikasi terkirim! Periksa inbox.");
+ }catch(e){msg(e.message)}
+};
+
+window.login=async()=>{
+ try{
+ await signInWithEmailAndPassword(
+ auth,$("email").value,$("password").value
+ );
+ await auth.currentUser.reload();
+ update(auth.currentUser);
+ if(!auth.currentUser.emailVerified)
+ msg("Silakan verifikasi email dahulu.");
+ }catch(e){msg(e.message)}
+};
+
+window.resend=async()=>{
+ try{
+ if(!auth.currentUser)return msg("Login dahulu.");
+ await sendEmailVerification(auth.currentUser);
+ msg("Email verifikasi dikirim ulang!");
+ }catch(e){msg(e.message)}
+};
+
+window.resetPass=async()=>{
+ try{
+ await sendPasswordResetEmail(auth,$("email").value);
+ msg("Link reset password dikirim ke email.");
+ }catch(e){msg(e.message)}
+};
+
+function update(user){
+ $("auth").classList.toggle("hidden",
+ !!user && user.emailVerified);
+ $("dashboard").classList.toggle("hidden",
+ !user || !user.emailVerified);
+ if(user && user.emailVerified)
+ $("userEmail").textContent=user.email;
+}
+
+window.copyLink=async()=>{
+ const link=$("template").value.trim();
+ if(!link)return alert("Masukkan link template dahulu.");
+ try{
+ await navigator.clipboard.writeText(link);
+ alert("Link berhasil disalin!");
+ }catch(e){alert("Tidak dapat menyalin link.")}
+};
+
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>update(user));
+</script>
+</body>
+</html>
