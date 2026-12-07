@@ -3,192 +3,288 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07100a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
 <title>Alight Motion Premium Studio</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:18px;min-height:100vh;
- background:#070d09;color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#080b18;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ padding:20px;
 }
-.app{
- max-width:440px;margin:25px auto;padding:23px;
- background:#111b14;border:1px solid #45ed68;
- border-radius:22px;
- box-shadow:0 0 25px #35ff6530;
+.container{max-width:460px;margin:auto}
+.logo{
+ width:75px;height:75px;border-radius:22px;
+ margin:20px auto;background:linear-gradient(135deg,#00eaff,#7856ff);
+ display:grid;place-items:center;font-size:35px;
+ font-weight:bold;box-shadow:0 0 30px #00d9ff55;
 }
-.logo{text-align:center;color:#58ff78;font-size:26px;font-weight:bold}
-.sub{text-align:center;color:#aaa;font-size:12px}
-h3{color:#65ff80}
+h1{text-align:center;font-size:23px}
+.sub{text-align:center;color:#9ba8c9;font-size:13px}
+.card{
+ background:#11182b;border:1px solid #273655;
+ border-radius:20px;padding:20px;margin-top:20px;
+ box-shadow:0 10px 35px #0005;
+}
 input{
  width:100%;padding:14px;margin:8px 0;
- border:1px solid #36533d;border-radius:10px;
- background:#08110b;color:white;font-size:15px;
+ background:#080f20;border:1px solid #344568;
+ border-radius:11px;color:white;font-size:15px;
+ outline:none;
 }
+input:focus{border-color:#00d9ff}
 button{
- width:100%;padding:14px;margin:7px 0;
- border:0;border-radius:10px;
- background:#4cf273;color:#071009;
- font-weight:bold;font-size:14px;
+ width:100%;padding:14px;border:0;
+ border-radius:11px;margin-top:10px;
+ background:linear-gradient(100deg,#00c8ff,#7656ff);
+ color:white;font-size:15px;font-weight:bold;
+ cursor:pointer;
 }
-.secondary{background:#263c2c;color:white}
+.secondary{background:#26334f}
+.danger{background:#8b2948}
 .hidden{display:none}
-.status{text-align:center;color:#65ff83}
-.note{text-align:center;color:#aaa;font-size:12px}
-hr{border-color:#293a2d;margin:20px 0}
+.message{
+ background:#17243b;padding:12px;border-radius:10px;
+ color:#c9d8ff;font-size:13px;margin-top:12px;
+ overflow-wrap:anywhere;
+}
+.status{
+ padding:13px;border-radius:12px;
+ background:#17243b;margin:12px 0;
+ color:#a9dfff;text-align:center;
+}
+.small{text-align:center;color:#8998b9;font-size:12px;margin-top:20px}
+a{color:#5edfff}
 </style>
 </head>
+
 <body>
-<div class="app">
+<div class="container">
 
-<div class="logo">ALIGHT MOTION</div>
-<p class="sub">PREMIUM STUDIO • 1 YEAR</p>
+<div class="logo">AM</div>
+<h1>ALIGHT MOTION STUDIO</h1>
+<p class="sub">Premium Membership & Template Center</p>
 
-<div id="auth">
-<h3>Daftar / Login</h3>
+<div class="card" id="authCard">
+ <div id="loginArea">
+  <h3>Masuk akun</h3>
+  <input id="loginEmail" type="email" placeholder="Email kamu">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="login()">MASUK</button>
+  <button class="secondary" onclick="showRegister()">BUAT AKUN</button>
+  <button class="secondary" onclick="forgotPassword()">LUPA PASSWORD</button>
+ </div>
 
-<input id="email" type="email"
-placeholder="Masukkan email"
-value="devaindraa29@gmail.com">
+ <div id="registerArea" class="hidden">
+  <h3>Buat akun baru</h3>
+  <input id="regEmail" type="email" placeholder="Email aktif">
+  <input id="regPassword" type="password" placeholder="Password minimal 6 karakter">
+  <button onclick="register()">DAFTAR SEKARANG</button>
+  <button class="secondary" onclick="showLogin()">KEMBALI LOGIN</button>
+ </div>
 
-<input id="password" type="password"
-placeholder="Password minimal 6 karakter">
+ <div id="verifyArea" class="hidden">
+  <h3>Verifikasi email</h3>
+  <p class="sub">Silakan buka email kamu dan tekan tautan verifikasi dari Firebase.</p>
+  <div class="status">MENUNGGU VERIFIKASI EMAIL</div>
+  <button onclick="checkVerification()">SAYA SUDAH VERIFIKASI</button>
+  <button class="secondary" onclick="resendVerification()">KIRIM ULANG EMAIL</button>
+  <button class="danger" onclick="logout()">KELUAR</button>
+ </div>
 
-<button id="registerBtn">DAFTAR & VERIFIKASI EMAIL</button>
-<button id="loginBtn" class="secondary">LOGIN</button>
-<button id="resendBtn" class="secondary">KIRIM ULANG VERIFIKASI</button>
-<button id="resetBtn" class="secondary">LUPA PASSWORD</button>
+ <div id="dashboard" class="hidden">
+  <h3>Dashboard Studio</h3>
+  <div class="status">EMAIL BERHASIL DIVERIFIKASI ✓</div>
+  <p id="userEmail" class="sub"></p>
 
-<p id="message" class="note"></p>
+  <h3>Keanggotaan</h3>
+  <div class="status">Status: Menunggu aktivasi resmi</div>
+  <p class="sub">Verifikasi email tidak otomatis mengaktifkan langganan Premium.</p>
+
+  <h3>Template Center</h3>
+  <input id="templateLink" placeholder="Masukkan link template">
+  <button onclick="copyTemplate()">SALIN LINK TEMPLATE</button>
+
+  <button class="danger" onclick="logout()">KELUAR AKUN</button>
+ </div>
+
+ <div id="message" class="message hidden"></div>
 </div>
 
-<div id="dashboard" class="hidden">
-<h2 class="status">✓ EMAIL TERVERIFIKASI</h2>
-<p id="userEmail" class="note"></p>
-<hr>
-<h3>Premium Membership</h3>
-<p>Durasi: 1 Tahun</p>
-<p class="status">Status: Menunggu aktivasi resmi</p>
-<hr>
-<h3>Template Editor</h3>
-<input id="template"
-placeholder="Masukkan link template resmi">
-<button id="copyBtn">SALIN LINK TEMPLATE</button>
-<button id="logoutBtn" class="secondary">LOGOUT</button>
-</div>
-
-<p class="note">ALIGHT MOTION STUDIO V2</p>
+<p class="small">Alight Motion Studio • Community Project</p>
 </div>
 
 <script type="module">
-import {initializeApp}
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
- getAuth,
- createUserWithEmailAndPassword,
- signInWithEmailAndPassword,
- sendEmailVerification,
- signOut,
- onAuthStateChanged,
- sendPasswordResetEmail
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, sendEmailVerification,
+ sendPasswordResetEmail, onAuthStateChanged,
+ signOut, reload
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
-// FIREBASE CONFIG
-const firebaseConfig={
- apiKey:"AIzaSyADZa95jUWiFgNm6-m3b0uK0EXGJGlCZ_8",
- authDomain:"alight-motion-studio.firebaseapp.com",
- projectId:"alight-motion-studio",
- storageBucket:"alight-motion-studio.firebasestorage.app",
- messagingSenderId:"592839238721",
- appId:"1:592839238721:web:9cb1bdf049710a84a5d2c0",
- measurementId:"G-E2FND5450P"
+// Konfigurasi Firebase milikmu
+const firebaseConfig = {
+ apiKey: "AIzaSyADZa95jUWiFgNm6-m3b0uK0EXGJGlCZ_8",
+ authDomain: "alight-motion-studio.firebaseapp.com",
+ projectId: "alight-motion-studio",
+ storageBucket: "alight-motion-studio.firebasestorage.app",
+ messagingSenderId: "592839238721",
+ appId: "1:592839238721:web:9cb1bdf049710a84a5d2c0",
+ measurementId: "G-E2FND5450P"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const $=id=>document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
-function message(t){
- $("message").textContent=t;
+const $ = id => document.getElementById(id);
+
+function message(text){
+ $("message").textContent = text;
+ $("message").classList.remove("hidden");
 }
+
+function hideMessage(){
+ $("message").classList.add("hidden");
+}
+
+function show(area){
+ ["loginArea","registerArea","verifyArea","dashboard"]
+ .forEach(id => $(id).classList.add("hidden"));
+ $(area).classList.remove("hidden");
+ hideMessage();
+}
+
+window.showRegister = () => show("registerArea");
+window.showLogin = () => show("loginArea");
 
 function updateUI(user){
- const verified=!!user && user.emailVerified;
- $("auth").classList.toggle("hidden",verified);
- $("dashboard").classList.toggle("hidden",!verified);
+ if(!user){
+  $("authCard").classList.remove("hidden");
+  show("loginArea");
+  return;
+ }
 
- if(verified){
-  $("userEmail").textContent=user.email;
+ $("authCard").classList.remove("hidden");
+
+ if(user.emailVerified){
+  show("dashboard");
+  $("userEmail").textContent = "Akun: " + user.email;
+ }else{
+  show("verifyArea");
  }
 }
 
-$("registerBtn").onclick=async()=>{
- try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  const result=await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-  await sendEmailVerification(result.user);
-  message("Email verifikasi terkirim! Periksa inbox atau spam.");
- }catch(e){message(e.message)}
-};
+window.register = async () => {
+ const email = $("regEmail").value.trim();
+ const password = $("regPassword").value;
 
-$("loginBtn").onclick=async()=>{
- try{
-  await signInWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
-  await auth.currentUser.reload();
-  updateUI(auth.currentUser);
-
-  if(!auth.currentUser.emailVerified){
-   message("Email belum terverifikasi. Buka email kamu dahulu.");
-  }
- }catch(e){message(e.message)}
-};
-
-$("resendBtn").onclick=async()=>{
- try{
-  if(!auth.currentUser){
-   message("Login dahulu untuk mengirim ulang email.");
-   return;
-  }
-  await sendEmailVerification(auth.currentUser);
-  message("Email verifikasi dikirim ulang!");
- }catch(e){message(e.message)}
-};
-
-$("resetBtn").onclick=async()=>{
- try{
-  await sendPasswordResetEmail(
-   auth,$("email").value.trim()
-  );
-  message("Link reset password sudah dikirim!");
- }catch(e){message(e.message)}
-};
-
-$("copyBtn").onclick=async()=>{
- const link=$("template").value.trim();
- if(!link){
-  alert("Masukkan link template dahulu!");
+ if(!email || !password){
+  message("Isi email dan password terlebih dahulu.");
   return;
  }
+
  try{
-  await navigator.clipboard.writeText(link);
-  alert("Link template berhasil disalin!");
- }catch(e){
-  alert("Gagal menyalin link. Silakan salin manual.");
+  const result = await createUserWithEmailAndPassword(auth,email,password);
+  await sendEmailVerification(result.user);
+  updateUI(result.user);
+  message("Akun berhasil dibuat. Silakan periksa email kamu.");
+ }catch(error){
+  message("Gagal daftar: " + error.message);
  }
 };
 
-$("logoutBtn").onclick=()=>signOut(auth);
+window.login = async () => {
+ const email = $("loginEmail").value.trim();
+ const password = $("loginPassword").value;
 
-onAuthStateChanged(auth,user=>updateUI(user));
+ if(!email || !password){
+  message("Masukkan email dan password.");
+  return;
+ }
 
+ try{
+  const result = await signInWithEmailAndPassword(auth,email,password);
+  await reload(result.user);
+  updateUI(auth.currentUser);
+  if(!auth.currentUser.emailVerified){
+   message("Email belum diverifikasi. Periksa kotak masuk email.");
+  }
+ }catch(error){
+  message("Gagal login: " + error.message);
+ }
+};
+
+window.checkVerification = async () => {
+ try{
+  if(!auth.currentUser) return;
+  await reload(auth.currentUser);
+  updateUI(auth.currentUser);
+
+  if(auth.currentUser.emailVerified){
+   message("Berhasil! Email kamu sudah terverifikasi.");
+  }else{
+   message("Belum terverifikasi. Buka tautan di email terlebih dahulu.");
+  }
+ }catch(error){
+  message("Gagal memeriksa: " + error.message);
+ }
+};
+
+window.resendVerification = async () => {
+ try{
+  if(!auth.currentUser) return;
+  await sendEmailVerification(auth.currentUser);
+  message("Email verifikasi berhasil dikirim ulang.");
+ }catch(error){
+  message("Gagal mengirim: " + error.message);
+ }
+};
+
+window.forgotPassword = async () => {
+ const email = $("loginEmail").value.trim();
+ if(!email){
+  message("Masukkan email terlebih dahulu.");
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message("Link reset password dikirim. Periksa email kamu.");
+ }catch(error){
+  message("Gagal: " + error.message);
+ }
+};
+
+window.logout = async () => {
+ try{
+  await signOut(auth);
+  updateUI(null);
+ }catch(error){
+  message("Gagal keluar: " + error.message);
+ }
+};
+
+window.copyTemplate = async () => {
+ const link = $("templateLink").value.trim();
+ if(!link){
+  message("Masukkan link template terlebih dahulu.");
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(link);
+  message("Link template berhasil disalin!");
+ }catch(error){
+  message("Tidak bisa menyalin otomatis. Salin link secara manual.");
+ }
+};
+
+onAuthStateChanged(auth, user => updateUI(user));
 </script>
 </body>
 </html>
